@@ -14,9 +14,7 @@
 **Download and compile from the source**
 * `git clone https://github.com/OpenSyd/syd.git`
 * `mkdir build ; cd build`
-* `ccmake ../syd`
-   
-   (Provide ITK_DIR)
+* `ccmake ../syd`  (Provide ITK_DIR)
 * `make -j 4`
 * Optional: `make test`
 
