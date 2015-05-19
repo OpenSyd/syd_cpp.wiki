@@ -4,6 +4,6 @@ Welcome to the syd wiki!
 
 SYD is (could be) a C++ toolkit to help perform image processing tasks on a database of medical images in the field of Target Radionuclide Therapy, nuclear medicine. It is primarily developed to manage SPECT/CT images and perform tasks such as computing activity or integrated activity in various ROIs.
 
-Installation: [installation](install.md) [[Link Text|install.md]] [[Link Text|install]]
+ * [[Installation|install]]
 
 Doxygen documentation:  http://opensyd.github.io/syd
