@@ -14,4 +14,6 @@ Download the source
 * `mkdir build ; cd build`
 * `ccmake ../syd`
 * `make -j 4`
+* Optional: `make test`
+
 
