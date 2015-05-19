@@ -1,5 +1,5 @@
 
-Install ITK <img src="images/itk_logo.png" width="85">
+<img src="images/itk_logo.png" width="85"> Install ITK 
  * See www.itk.org
  * Work with version >= 4.5.2
  * (Use BUILD_SHARED_LIBS=ON)
