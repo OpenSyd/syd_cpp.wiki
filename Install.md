@@ -5,15 +5,16 @@
  * (Use BUILD_SHARED_LIBS=ON)
  * You may want to set the env variable: `export ITK_DIR=/my_path/build-itk`
 
+***
 **Install DCMTK** <img src="images/dcmtk_logo.gif" width="48">
  * See http://dicom.offis.de/dcmtk.php.en
  * Work with version >= 3.6.0
 
+***
 **Download and compile from the source**
 * `git clone https://github.com/OpenSyd/syd.git`
 * `mkdir build ; cd build`
 * `ccmake ../syd`
 * `make -j 4`
 * Optional: `make test`
-
 
