@@ -13,8 +13,9 @@
 ***
 **Download and compile from the source**
 * `git clone https://github.com/OpenSyd/syd.git`
-* `mkdir build ; cd build`
+* `mkdir build_syd ; cd build_syd`
 * `ccmake ../syd`  (Provide ITK_DIR, then type 'c' and 'g' to configure and generate makefiles)
 * `make -j 4`
 * Optional: `make test`
 
+Once compiled, the libraries are in `build/lib` and the executable in `build/bin`. You **need** to set the environment variable SYD_PLUGIN to point to the libraries, for example: `export SYD_PLUGIN=/my_path/build_syd/lib:${SYD_PLUGIN}`
