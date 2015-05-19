@@ -1,4 +1,4 @@
-
+***
 **Install ITK** <img src="images/itk_logo.png" width="85"> 
  * See www.itk.org
  * Work with version >= 4.5.2
