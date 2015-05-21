@@ -3,8 +3,9 @@
 (Inspired from: http://www.tiwoc.de/blog/2013/12/globally-handling-uncaught-exceptions-and-signals-in-c)
 
 Exception are thrown with the following macro:
-
-     EXCEPTION("My error message in " << filename);
+```c++
+EXCEPTION("My error message in " << filename);
+```
 
 When a function could fail (while accessing a database for example), user can catch the exception and display the message with 'what()', as with standard exceptions. For example:
 
