@@ -15,4 +15,4 @@ When a function could fail (while accessing a database for example), user can ca
         LOG(FATAL) << e.what();
     }
 
-If the exception is not caught by the user, a standard error message is displayed thank to the segmentation signal handler. Main class is sydException.h.
+If the exception is not caught by the user, a standard error message is displayed thank to the segmentation signal handler. Main class is [sydException.h](http://opensyd.github.io/syd/classsyd_1_1Exception.html).
