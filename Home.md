@@ -6,4 +6,4 @@ SYD is (could be) a C++ toolkit to help perform image processing tasks on a data
  * [[Getting started: use the standard database|Use_Standard_Database]]
  * [[Doxygen documentation|http://opensyd.github.io/syd]]
 
-test [[code/API]]
+test [["code/API"]]
