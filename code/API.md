@@ -76,7 +76,7 @@ Delete:
     db->Delete<Patient>(vector_of_patients);
 ```
 
-Exceptions. Every access to a database can fail for one reason, you can test the result with a try/catch. See [[code//Exception.md]]:
+Exceptions. Every access to a database can fail for one reason, you can test the result with a try/catch. See [[here|https://github.com/OpenSyd/syd/wiki/Exceptions.md]]:
 ```c++
     try {
         // Here, access to the database (insert, query etc)
