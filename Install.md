@@ -15,7 +15,10 @@
 * for Mac osx, use homebrew https://github.com/Max13/homebrew-odb
  * `brew tap max13/odb`
  * `brew install odb`
+ * `brew install libodb`
+ * `brew link --overwrite  libodb`
  * `brew install libodb-sqlite`
+ * `brew link --overwrite  libodb-sqlite`
 
 ### Download and compile from the source
 * `git clone https://github.com/OpenSyd/syd.git`
