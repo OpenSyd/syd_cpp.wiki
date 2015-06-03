@@ -32,6 +32,8 @@ Read a database:
 
 ## Functions common to all databases (CRUD)
 
+Basics operations are 'CRUD': *Create, Read, Update and Delete*.
+
 ### Get information:
 ```c++
     // Get the name of the sql schema, i.e. "StandardDatabase"
@@ -48,9 +50,9 @@ Read a database:
 ```
 
 
-### Create: insert an element (with table Patient as example but could be other tables):
+### Create
 
-Basics operations are 'CRUD': *Create, Read, Update and Delete*.
+Insert an element (with table Patient as example but could be other tables):
 
 ```c++
     db->Insert<Patient>(patient);
@@ -177,12 +179,17 @@ Direct access to retrieve a patient, an injection:
 
 When records are delete, a mecanism takes care about dependencies.
 
+Policy:
 
-<!-- * Image     -> also delete the attached Files -->
-<!-- * File      -> also delete the file on disk -->
-<!-- * Tag ?? -->
-<!-- * Injection ->  -->
-
+* Image: also delete Files.
+* Files: also delete the files on disk, the Image and the DicomFile
+* DicomFile: also delete the File, the DicomSerie
+* DicomSerie: also delete the DicomFiles
+* Injection: also delete DicomSeries and Timepoint
+* Radionuclide: also delete the Injection
+* Patient: also delete the Injection
+* Tag : *TODO*
+* Timepoint: *TODO*
 
 
 
