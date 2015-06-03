@@ -8,6 +8,18 @@
 * See http://dicom.offis.de/dcmtk.php.en
 * Work with version >= 3.6.0
 
+### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
+* See http://www.codesynthesis.com/products/odb
+* Work with version >= 2.4.0
+* Need 3 parts to be installed: 1) odb compiler 2) libodb and 3) libodb-sqlite
+* for Mac osx, use homebrew https://github.com/Max13/homebrew-odb
+ * `brew tap max13/odb`
+ * `brew install odb`
+ * `brew install libodb`
+ * `brew link --overwrite  libodb`
+ * `brew install libodb-sqlite`
+ * `brew link --overwrite  libodb-sqlite`
+
 ### Download and compile from the source
 * `git clone https://github.com/OpenSyd/syd.git`
 * `mkdir build_syd ; cd build_syd`
