@@ -30,57 +30,90 @@ Read a database:
 ```
 
 
-## Functions common to all databases
+## Functions common to all databases (CRUD)
 
-Get information:
+### Get information:
 ```c++
-    std::string s = db->GetDatabaseSchema();   // Name of the sql schema, i.e. "StandardDatabase"
-    std::string s = db->GetFilename();         // Filename i.e. test.db
-    std::string s = db->GetDBFolder();         // Image folder of the db, relative to the test.db folder
-    std::string s = db->GetAbsoluteDBFolder(); // Image folder (absolute path)
+    // Get the name of the sql schema, i.e. "StandardDatabase"
+    std::string s = db->GetDatabaseSchema();
+
+    // Get the filename i.e. test.db
+    std::string s = db->GetFilename();
+
+    // Get the image folder of the db, relative to the test.db folder
+    std::string s = db->GetDBFolder();
+
+    // Get the image folder (absolute path)
+    std::string s = db->GetAbsoluteDBFolder();
 ```
+
+
+### Create: insert an element (with table Patient as example but could be other tables):
 
 Basics operations are 'CRUD': *Create, Read, Update and Delete*.
 
-Create: insert an element (with table Patient as example but could be other tables):
 ```c++
     db->Insert<Patient>(patient);
     db->Insert<Patient>(vector_of_patients); // vector of elements
     TableElement * e = db->InsertFromArg("Patient", string_vector); //FIXME
 ```
 
-Query:
+### Query:
+
 ```c++
-    // First, define a query
+
+    // Get all patients
+    db->Query<Patient>(vector_of_patients);
+
+    // Get all patients matching a query
     typedef odb::query<Patient> QueryType;
     QueryType q = (QueryType::name == "toto" and QueryType::age < 20)
+    db->Query<Patient>(q, vector_of_patients);
 
-    db->Query<Patient>(vector_of_patients); // Get all patients
-    db->Query<Patient>(q, vector_of_patients); // Get all patients matching the query
-    patient = db->QueryOne(q);  // Get only one patient matching the query
-    patient = db->QueryOne(id); // Get only one patient with id
+    // Get only one patient matching the query
+    patient = db->QueryOne(q);
 
+    // Get only one patient with its id
+    patient = db->QueryOne(id);
+
+    // Others functions
     int n = db->Count(q);
     if (db->IfExist<Patient>(id)) { ... }
 ```
 
-Update:
+### Update:
+
+Update a record in the database.
+
 ```c++
     db->Update<Patient>(patient);
     db->Update<Patient>(vector_of_patients);
 ```
 
-Delete:
+### Delete:
 ```c++
     // Delete by knowing the type of the table
     db->Delete<Patient>(patient);
     db->Delete<Patient>(vector_of_patients);
+
     // Delete with the name of the table and id
     db->Delete("Patient", id);
     db->Delete("Patient", vector_of_ids);
 ```
 
-Exceptions. Every access to a database can fail for one reason, you can test the result with a try/catch. See [[here|https://github.com/OpenSyd/syd/wiki/Exceptions]]:
+Deleting a record can be complicated due to [[foreign keys|http://www.en.wikipedia.org/wiki/Foreign_key]] (FK) in some tables. Two mecanisms are provided:
+
+* On [[cascade delete|http://www.codesynthesis.com/~boris/blog/2012/04/12/explicit-sql-delete-vs-on-delete-cascade/]]. When a table has a FK, it is possible to choose to delete the record if the record corresponding to the FK is deleted. This is done with the following pragma : ```#pragma db on_delete(cascade)```. See table Injection in standard database for example.
+* In other circumstance, additional tasks must be performed when a record is deleted (for example removing the file on disk when an image is deleted). This is done with the following virtual function:
+```c++
+    virtual void OnDelete(const std::string & table_name, TableElementBase * e);
+```
+This callback is called every time a record (e) from the table table_name is deleted. See StandardDatabase for example.
+
+
+### Exceptions
+
+Every access to a database can fail for one reason, you can test the result with a try/catch. See [[here|https://github.com/OpenSyd/syd/wiki/Exceptions]]:
 ```c++
     try {
         // Here, access to the database (insert, query etc)
