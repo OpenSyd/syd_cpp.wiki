@@ -40,9 +40,9 @@ Get information:
     std::string s = db->GetAbsoluteDBFolder(); // Image folder (absolute path)
 ```
 
-Basics operations are 'CRUD': Create, Read, Update and Delete.
+Basics operations are 'CRUD': *Create, Read, Update and Delete*.
 
-Insert an element (with table Patient as example but could be other tables):
+Create: insert an element (with table Patient as example but could be other tables):
 ```c++
     db->Insert<Patient>(patient);
     db->Insert<Patient>(vector_of_patients); // vector of elements
@@ -72,8 +72,12 @@ Update:
 
 Delete:
 ```c++
+    // Delete by knowing the type of the table
     db->Delete<Patient>(patient);
     db->Delete<Patient>(vector_of_patients);
+    // Delete with the name of the table and id
+    db->Delete("Patient", id);
+    db->Delete("Patient", vector_of_ids);
 ```
 
 Exceptions. Every access to a database can fail for one reason, you can test the result with a try/catch. See [[here|https://github.com/OpenSyd/syd/wiki/Exceptions]]:
@@ -103,6 +107,7 @@ Direct access to retrieve a patient, an injection:
 ```c++
     patient = db->FindPatientByNameOrStudyId("toto");
     injection = db->FindInjectionByNameOrId(patient, "Indium111");
+    db->FindDicom(patient, patterns, series);
 ```
 
 
@@ -133,6 +138,17 @@ Direct access to retrieve a patient, an injection:
 
 <!--     /// Specific Dump for Timepoint -->
 <!--     virtual void DumpTimepoint(const std::vector<std::string> & args, std::ostream & os, bool verboseFlag=false); -->
+
+
+# Records deletion
+
+When records are delete, a mecanism takes care about dependencies.
+
+
+<!-- * Image     -> also delete the attached Files -->
+<!-- * File      -> also delete the file on disk -->
+<!-- * Tag ?? -->
+<!-- * Injection ->  -->
 
 
 
