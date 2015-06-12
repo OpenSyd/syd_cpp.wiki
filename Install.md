@@ -8,7 +8,7 @@
 * See http://dicom.offis.de/dcmtk.php.en
 * Work with version >= 3.6.0
 * DCMTK 3.6.0, latest public version may not compile with latest version of gcc installed in your system. Please consider using newer shapshot of DCMTK.
-* You, need to use Use BUILD_SHARED_LIBS=ON , consider using CMake instead of the recommended './configure' file 
+* You need to activate BUILD_SHARED_LIBS=ON , consider using CMake instead of the recommended './configure' file 
 
 ### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
 * See http://www.codesynthesis.com/products/odb
