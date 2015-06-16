@@ -1,12 +1,14 @@
 ### Install ITK <img src="images/itk_logo.png" width="85"> 
 * See www.itk.org
 * Work with version >= 4.5.2
-* (Use BUILD_SHARED_LIBS=ON)
+* (Make sure you use BUILD_SHARED_LIBS=ON)
 * You may want to set the env variable: `export ITK_DIR=/my_path/build-itk`
 
 ### Install DCMTK <img src="images/dcmtk_logo.gif" width="48">
 * See http://dicom.offis.de/dcmtk.php.en
 * Work with version >= 3.6.0
+* DCMTK 3.6.0, latest public version may not compile with latest version of gcc installed in your system. Please consider using newer shapshot of DCMTK.
+* You need to activate BUILD_SHARED_LIBS=ON , consider using CMake instead of the recommended './configure' file 
 
 ### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
 * See http://www.codesynthesis.com/products/odb
