@@ -3,25 +3,40 @@
 # Common option to all tools
 
 Control the verbose with "-v":
-    -v0 : no verbose
-    -v1 : small verbose
-    -v2 : more verbose
-    -v3 : even more verbose
-    -v4 : still not get it ?
+* -v0 : no verbose
+* -v1 : small verbose
+* -v2 : more verbose
+* -v3 : even more verbose
+* -v4 : still not get it ?
 
 
 # Create an empty database
     sydCreateDatabase StandardDatabase synfrizz.db synfrizz-data
 
-- StandardDatabase : type of the database (define the schema, i.e. the list of tables)
-- synfrizz.db      : filename of the database (sqlite format)
-- synfrizz-data    : folder where to store the image (same path than previous filename) ; will be created
+- `StandardDatabase`: type of the database (define the schema, i.e. the list of tables)
+- `synfrizz.db`: filename of the database (sqlite format)
+- `synfrizz-data`: folder where to store the image (same path than previous filename) ; will be created
 
 
 # Basic record insertion
+
+When the table is simple (a Patient for example), it is be possible to insert a new record with: 
+
+    sydInsert synfrizz.db Patient zh 1 100 012XYZ123
+
+With: 
+- `synfrizz.db`: filename of the database
+- `Patient`: name of the table
+- `zh`: name of the patient
+- `1`: id of the patient in the study (not the id in the db !!)
+- `100`: weight of the patient in kg
+- `012XYZ123`: dicom id of the patient
+- the last 2 fields are optional.
+
+Other example: 
     sydInsert synfrizz.db Radionuclide Indium111 67.313
 
-    sydInsert synfrizz.db Patient zh 1 100 0121BC1N07
+# Insert Dicom 
 
     sydInsertDicom -v1 synfrizz.db zh Indium111 data/zh -f
     sydInsertDicom -v1 synfrizz.db jm Indium111 data/jm
