@@ -1,7 +1,7 @@
 ### Install ITK <img src="images/itk_logo.png" width="85"> 
 * See www.itk.org
 * Work with version >= 4.5.2
-* (Make sure you use BUILD_SHARED_LIBS=ON)
+* (Make sure you use `BUILD_SHARED_LIBS=ON`)
 * You may want to set the env variable: `export ITK_DIR=/my_path/build-itk`
 
 ### Install DCMTK <img src="images/dcmtk_logo.gif" width="48">
