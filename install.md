@@ -29,4 +29,8 @@
 * `make -j 4`
 * Optional: `make test`
 
-Once compiled, the libraries are in `build/lib` and the executable in `build/bin`. You **need** to set the environment variable SYD_PLUGIN to point to the libraries, for example: `export SYD_PLUGIN=/my_path/build_syd/lib:${SYD_PLUGIN}`
+Once compiled, the libraries are in `build/lib` and the executable in `build/bin`. You **need** to set the environment variable SYD_PLUGIN to point to the libraries, for example: 
+
+``` sh
+export SYD_PLUGIN=/my_path/build_syd/lib:${SYD\_PLUGIN}
+```
