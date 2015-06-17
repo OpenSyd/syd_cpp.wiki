@@ -1,5 +1,5 @@
 
-Simplified API.
+Simplified API documentation.
 
 
 -------------------------------------------------------------------------------
@@ -142,7 +142,7 @@ Direct access to retrieve a patient, an injection:
 ```c++
     patient = db->FindPatientByNameOrStudyId("toto");
     injection = db->FindInjectionByNameOrId(patient, "Indium111");
-    db->FindDicom(patient, patterns, series);
+    db->FindDicoms(patient, patterns, series);
 ```
 
 
@@ -175,7 +175,7 @@ Direct access to retrieve a patient, an injection:
 <!--     virtual void DumpTimepoint(const std::vector<std::string> & args, std::ostream & os, bool verboseFlag=false); -->
 
 
-# Records deletion
+## Records deletion
 
 When records are delete, a mecanism takes care about dependencies.
 
@@ -190,7 +190,6 @@ Policy:
 * Patient: also delete the Injection
 * Tag : *TODO*
 * Timepoint: *TODO*
-
 
 
 # DicomSerieBuilder
@@ -220,6 +219,39 @@ Once the files have been created (previous function), insert all created series 
 <!--     bool GuessDicomSerieForThisFile(filename, dset, &dicom_serie); -->
 <!--     bool DicomFileAlreadyExist(sop_uid); -->
 
+# ImageBuilder
+
+The class ImageBuilder allow to to create record in the Image table and the associated mhd/raw files.
+
+
+Convert a dicom image to a mhd (and insert an Image)
+```c++
+    ImageBuilder b(db);
+    syd::Image image = builder.InsertImage(d);
+```
+
+Create and insert a ROI as a binary mask: RoiMaskImage. Need a filename (mhd) and a DicomSerie to be linked with.
+```c++
+    ImageBuilder b(db);
+    syd::Image image = b.InsertRoiMaskImage(dicom, roitype, filename);
+```
+
+It is also possible to create an image by stitching two dicom together:
+```c++
+    ImageBuilder b(db);
+    syd::Image image = builder.InsertStitchedImage(tag, dicom1, dicom2);
+```
+
+It is recommended to add tag to images:
+```c++
+    Tag t; // get a tag somehow
+    image.AddTag(t);
+    db->Update(image);
+```
+
+
+
+
 # TimepointBuilder
 
 Create an object TimepointBuilder and set the basics informations:
@@ -240,14 +272,4 @@ Other functions:
     GuessState s = b.GuessIfDicomCanBeInThisTimepoint(dicom_serie, timepoint);
     timepoint = b.CreateTimepoint(dicom_serie);
     b.AddDicom(timepoint, dicom_serie);
-```
-
-
-# ImageBuilder
-
-Create object Image and the associated mhd/raw image (with itk):
-```c++
-    ImageBuilder b(db);
-    b.SetImageTag(tag);
-    syd::Image image = b.InsertImageFromDicomSerie(dicom_serie);
 ```
