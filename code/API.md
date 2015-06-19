@@ -1,6 +1,6 @@
 This is a simplified documentation of the c++ API. Start a new project by using the template CMakeFile.txt (TODO). 
 
-Two sections here: first the [core functions](#Core) common to all types (schema) of database, and the [standard functions](#Standard) specific to the standard database. Those classes and functions (should) works for any type of databases derivated from the `StandardDatabase`.  
+Two sections here: first the [core functions](#core) common to all types (schema) of database, and the [standard functions](#standard-database) specific to the standard database. Those classes and functions (should) works for any type of databases derivated from the `StandardDatabase`.  
 
 # Core
 
