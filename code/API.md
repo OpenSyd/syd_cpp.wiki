@@ -1,11 +1,10 @@
+This is a simplified documentation of the c++ API. Start a new project by using the template CMakeFile.txt (TODO). 
 
-Simplified API documentation.
+Two sections here: first the [core functions](#Core) common to all types (schema) of database, and the [standard functions](#Standard) specific to the standard database. Those classes and functions (should) works for any type of databases derivated from the `StandardDatabase`.  
 
-
--------------------------------------------------------------------------------
 # Core
 
-In the following code, we omit the namespace, use:
+In the following code, we omit the `syd` namespace, we use:
 ```c++
     using namespace syd;
 ```
@@ -132,7 +131,7 @@ For debug, you can access to the last SQL query with:
 
 
 -------------------------------------------------------------------------------
-# StandardDatabase
+# Standard Database
 
 List of tables: **TODO**
 
