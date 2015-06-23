@@ -136,13 +136,16 @@ For debug, you can access to the last SQL query with:
 
 List of tables: **TODO**
 
-## Main class
+## Some functions related to tables
 
-Direct access to retrieve a patient, an injection:
+Convenient functions for common queries (to retrieve a patient from his name for example):
 ```c++
-    patient = db->FindPatientByNameOrStudyId("toto");
-    injection = db->FindInjectionByNameOrId(patient, "Indium111");
-    db->FindDicoms(patient, patterns, series);
+    // Let db be a syd::Database
+    Patient patient;
+    FindPatientByNameOrStudyId(patient, db, "toto");
+    std::vector<Tag> tags;
+    std::string tag_names; // separated by space
+    FindTags(tags, db, tag_names);
 ```
 
 
