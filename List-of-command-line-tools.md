@@ -52,15 +52,33 @@ With:
 - `13 4 12`: list of id of the patients to be deleted
 
 ---
-### Display records of a table: `sydDump`
+### Find ids of records in a table: `sydFind`
 
-Very basic display of the records of a table:
+Perform a kind of 'grep' on the records of a table and display the ids of the record that match. 
 
-    sydDump mydatabase.db DicomSerie
+    sydFind mydatabase.db DicomSerie SPECT TOMO
 
 With:
 - `mydatabase.db`: filename of the database
 - `DicomSerie`: name of the table
+- `some words`: list of words to be matched
+- `[-e anotherword]`: word to be excluded
+- `-d`: dump record instead of writing only ids.
+
+---
+### Display records of a table: `sydDump`
+
+Very basic display of the records of a table:
+
+    sydDump mydatabase.db DicomSerie 1 53 32 30
+
+With:
+- `mydatabase.db`: filename of the database
+- `DicomSerie`: name of the table
+- `ids`: list of ids to be displayed
+- `[-f format]`: output format (give `-f help` for help)
+
+Useful when combined with `sydFind`. 
 
 Note that without the second argument, `sydDump` list all the available tables and the number of records by tables.
 
@@ -77,8 +95,6 @@ Note that without the second argument, `sydDump` list all the available tables a
      Table 	   RoiMaskImage          6 elements
      Table 	        RoiType          1 element
      Table 	            Tag          9 elements
-     Table 	      Timepoint          0 element
-
 
 ---
 
