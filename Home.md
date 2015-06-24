@@ -1,14 +1,16 @@
 **WARNING : NOTHING is useful yet. This is a work in progress. Please contact if interested.**
 
-- You need to perform image processing tasks (registration, segmentation, quantification etc) on biomedical images ?    
- _Ok it's "easy" with ITK !_
-- But what if you need to do it on a database of images ?   
-_Well, ok, I should manage with shell or python scripts_
-- But what if you also need several meta data (patient age, quantity and date of injected product, etc) ?   
-_Euh, oh, let's write a kind of database, then perform select operation, and get images data, should be feasible for a short study..._
-- Ok, but remember your initial images are dicom ...   
+<!--
+_Why should I use this library ?_
+- You need image processing on biomedical images ?    
+ _Yes, but it's easy with ITK !_
+- But, you need to do the job on a database of images ?   
+ _Well, not too hard, I can manage with, say, quick and dirty shell (or python) scripts_
+- But, you also need meta data (patient weight, quantity and date of injected product, etc) ?   
+ _Euh, ok, so let's create a database, then perform select operation, and get images data ... should be more or less feasible for a small study._
+- Ok, but remember: your initial images are dicom ...   
 _Ok, I give up._
-
+-->
 The goal of syd is to provide functionalities to help building such "study oriented" database of biomedical images for image processing tasks. 
 
 <!-- --- title: Syd documentation -->
