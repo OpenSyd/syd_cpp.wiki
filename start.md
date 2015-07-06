@@ -8,19 +8,19 @@ First create a database. It is a simple file associated with a folder that will 
 
 ```sydCreateDatabase StandardDatabase test.db test-data/ ```
 
-<!-- Then populate the database with some patients. The fields associated with a patient are the name, the study_id number, the weight (in kg). It will be possible later to add more patients or to update information. -->
+Then populate the database with some patients. The fields associated with a patient are the name, the study_id number, the weight (in kg). It will be possible later to add more patients or to update information.
 
-<!-- ``` -->
-<!--     sydInsert -v1 test.db Patient john 1 70 -->
-<!--     sydInsert -v1 test.db Patient smith 2 99 -->
-<!-- ``` -->
+```
+    sydInsert -v1 test.db Patient john 1 70
+    sydInsert -v1 test.db Patient smith 2 99
+```
 
-<!-- Before starting to include DICOM images, it is generally useful to define the injections associated with the PET, SPECT acquisitions. An injection is defined as a radionuclide, the date of the injection and a quantity (in MBq). The option `-v1`defined the verbosity. Level 1 (`-v1`) usually only display the result of a command ; level zero (by default or `-v0`) remove output. Higher level (usually) print more information. -->
+Before starting to include DICOM images, it is generally useful to define the injections associated with the PET, SPECT acquisitions. An injection is defined as a radionuclide, the date of the injection and a quantity (in MBq). The option `-v1`defined the verbosity. Level 1 (`-v1`) usually only display the result of a command ; level zero (by default or `-v0`) remove output. Higher level (usually) print more information.
 
-<!-- ``` -->
-<!-- 	sydInsert -v1 synfrizz.db Injection john Indium111 "2013-02-12 10:16" 206.43 -->
-<!--     sydInsert -v1 synfrizz.db Injection smith FDG      "2016-06-14 14:31" 80.12 -->
-<!-- ``` -->
+```
+	sydInsert -v1 synfrizz.db Injection john Indium111 "2013-02-12 10:16" 206.43
+    sydInsert -v1 synfrizz.db Injection smith FDG      "2016-06-14 14:31" 80.12
+```
 
 <!-- Note that some radionuclide are available, but other may be created. Information associated with the injection may be modified later. We are now ready to insert DICOM images in the database, associated with the already defined patient and injection. This is performed with: -->
 
