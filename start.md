@@ -6,7 +6,7 @@ How to start ?
 
 First create a database. It is a simple file associated with a folder that will contains the images. Note that this folder must be in the same directory than the database. Let's start with the default database type (or schema), named StandardDatabase:
 
-<!-- ```sydCreateDatabase StandardDatabase test.db test-data/ ``` -->
+```sydCreateDatabase StandardDatabase test.db test-data/ ```
 
 <!-- Then populate the database with some patients. The fields associated with a patient are the name, the study_id number, the weight (in kg). It will be possible later to add more patients or to update information. -->
 
