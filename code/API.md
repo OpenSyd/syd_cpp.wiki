@@ -55,10 +55,7 @@ Insert an element (with table Patient as example but could be other tables):
     db->Insert(r);
 
     // For a standard database (or derived from)
-    auto r = db->New<syd::Patient>(); // r is shared_ptr<syd::Patient>
-    or
-    syd::Patient::pointer p;
-    db->New(p);
+    auto r = syd::Patient::New(); // r is shared_ptr<syd::Patient> (or syd::Patient::pointer)
     db->Set(p, args);
     db->Insert(p);
 ```
@@ -68,31 +65,32 @@ Insert an element (with table Patient as example but could be other tables):
 ```c++
 
     // Get all patients
-    db->Query<Patient>(vector_of_patients);
+    syd::Patient::vector v;
+    db->Query(v);
 
     // Get all patients matching a query
     typedef odb::query<Patient> QueryType;
     QueryType q = (QueryType::name == "toto" and QueryType::age < 20)
-    db->Query<Patient>(q, vector_of_patients);
+    db->Query(q, v);
 
     // Get only one patient matching the query
-    patient = db->QueryOne(q);
+    syd::Patient::pointer patient;
+    db->QueryOne(patient, q);
 
     // Get only one patient with its id
-    patient = db->QueryOne(id);
+    db->QueryOne(patient, id);
 
     // Others functions
-    int n = db->Count(q);
-    if (db->IfExist<Patient>(id)) { ... }
+    int n = db->GetNumberOfElements<syd::Patient>(); // slow
 ```
 
 ### Update:
 
-Update a record in the database.
+Update records in the database.
 
 ```c++
-    db->Update<Patient>(patient);
-    db->Update<Patient>(vector_of_patients);
+    db->Update(patient);
+    db->Update(v);
 ```
 
 ### Delete:
