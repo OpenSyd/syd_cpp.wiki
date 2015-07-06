@@ -2,9 +2,9 @@
 
 How to start ?
 
-<!-- # Create a database -->
+# Create a database
 
-<!-- First create a database. It is a simple file associated with a folder that will contains the images. Note that this folder must be in the same directory than the database. Let's start with the default database type (or schema), named StandardDatabase: -->
+First create a database. It is a simple file associated with a folder that will contains the images. Note that this folder must be in the same directory than the database. Let's start with the default database type (or schema), named StandardDatabase:
 
 <!-- ```sydCreateDatabase StandardDatabase test.db test-data/ ``` -->
 
