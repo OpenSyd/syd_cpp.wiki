@@ -17,8 +17,10 @@ Then populate the database with some patients. The fields associated with a pati
 
 Before starting to include DICOM images, it is generally useful to define the injections associated with the PET, SPECT acquisitions. An injection is defined as a radionuclide, the date of the injection and a quantity (in MBq). The option `-v1`defined the verbosity. Level 1 (`-v1`) usually only display the result of a command ; level zero (by default or `-v0`) remove output. Higher level (usually) print more information.
 
-```	sydInsert -v1 synfrizz.db Injection john Indium111 "2013-02-12 10:16" 206.43
-    sydInsert -v1 synfrizz.db Injection smith FDG      "2016-06-14 14:31" 80.12```
+```
+    sydInsert -v1 synfrizz.db Injection john Indium111 "2013-02-12 10:16" 206.43
+    sydInsert -v1 synfrizz.db Injection smith FDG      "2016-06-14 14:31" 80.12
+    ```
 
 Note that some radionuclide are available, but other may be created. Information associated with the injection may be modified later. We are now ready to insert DICOM images in the database, associated with the already defined patient and injection. This is performed with:
 
@@ -30,7 +32,8 @@ The given `folder_dicom` is scanned for dicom files. Images are sorted to create
 
 Once your database has been populated with some data, you may display some information with `sydDump`and `sydFind`. `sydDump` display information on elements (records) of given table (Patient, Injection, DicomSerie etc). The elements that will be displayed are designated by their id. The `sydFind` tool perform a simple search like the shell command `grep` and retrieve the id of the elements that match the pattern. Some examples below:
 
-```sh    # Print all patients
+```sh
+    # Print all patients
     sydDump test.db Patient
     # Print all injection
     sydDump test.db Injection
@@ -42,7 +45,8 @@ Once your database has been populated with some data, you may display some infor
 
     # Same as previous but dump results instead of only displaying id
     sydFind test.db DicomSerie SPECT TOMO -e PLANAR | sydDump test.db DicomSerie
-    sydFind test.db DicomSerie SPECT TOMO -e PLANAR -d```
+    sydFind test.db DicomSerie SPECT TOMO -e PLANAR -d
+```
 
 You can delete a record by specifying its id and its table: `sydDelete test.db DicomSerie 2`. Such command will permanently delete the element ith id=2 in the database but also the associated files in the database folder. Like previously with `sydDump`, `sydDelete`may be piped after a `sydFind`command, allowing to delete the records that match a pattern.
 
