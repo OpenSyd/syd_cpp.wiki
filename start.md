@@ -10,7 +10,7 @@ First create a database. It is a simple file associated with a folder that will 
 
 Then populate the database with some patients. The fields associated with a patient are the name, the study_id number, the weight (in kg). It will be possible later to add more patients or to update information.
 
-```
+```sh
     sydInsert -v1 test.db Patient john 1 70
     sydInsert -v1 test.db Patient smith 2 99
 ```
