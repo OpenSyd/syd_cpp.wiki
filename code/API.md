@@ -44,7 +44,7 @@ Basics operations are 'CRUD': *Create, Read, Update and Delete*.
     std::string s = db->GetDatabaseAbsoluteFolder();
 ```
 
-### Create
+### Create (New + Insert)
 
 Insert an element (with table Patient as example but could be other tables):
 
