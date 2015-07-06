@@ -1,6 +1,6 @@
-This is a simplified documentation of the c++ API. Start a new project by using the template CMakeFile.txt (TODO). 
+This is a simplified documentation of the c++ API. Start a new project by using the template CMakeFile.txt (TODO).
 
-Two sections here: first the [core functions](#core) common to all types (schema) of database, and the [standard functions](#standard-database) specific to the standard database. Those classes and functions (should) works for any type of databases derivated from the `StandardDatabase`.  
+Two sections here: first the [core functions](#core) common to all types (schema) of database, and the [standard functions](#standard-database) specific to the standard database. Those classes and functions (should) works for any type of databases derivated from the `StandardDatabase`.
 
 # Core
 
@@ -37,26 +37,30 @@ Basics operations are 'CRUD': *Create, Read, Update and Delete*.
 ```c++
     // Get the name of the sql schema, i.e. "StandardDatabase"
     std::string s = db->GetDatabaseSchema();
-
     // Get the filename i.e. test.db
     std::string s = db->GetFilename();
-
     // Get the image folder of the db, relative to the test.db folder
-    std::string s = db->GetDBFolder();
-
-    // Get the image folder (absolute path)
-    std::string s = db->GetAbsoluteDBFolder();
+    std::string s = db->GetDatabaseRelativeFolder();
+    std::string s = db->GetDatabaseAbsoluteFolder();
 ```
-
 
 ### Create
 
 Insert an element (with table Patient as example but could be other tables):
 
 ```c++
-    db->Insert<Patient>(patient);
-    db->Insert<Patient>(vector_of_patients); // vector of elements
-    TableElement * e = db->InsertFromArg("Patient", string_vector); //FIXME
+    // For a generic database (unknown type)
+    auto r = db->New("Patient"); // r is shared_ptr<syd::Record>
+    db->Set(r, args);
+    db->Insert(r);
+
+    // For a standard database (or derived from)
+    auto r = db->New<syd::Patient>(); // r is shared_ptr<syd::Patient>
+    or
+    syd::Patient::pointer p;
+    db->New(p);
+    db->Set(p, args);
+    db->Insert(p);
 ```
 
 ### Query:
