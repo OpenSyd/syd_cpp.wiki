@@ -11,10 +11,9 @@ In the following code, we omit the `syd` namespace, we use:
 
 ## Database manager
 
-Get instance:
+Get the unique instance of the database manager:
 ```c++
     DatabaseManager * m = DatabaseManager::GetInstance();
-    auto & list = m->GetDatabaseSchemas();
 ```
 
 Create a database:
@@ -28,6 +27,7 @@ Read a database:
     StandardDatabase * db = m->Read<StandardDatabase>(dbname);
 ```
 
+Other function: ```auto & list = m->GetDatabaseSchemas(); ``` to get a string list of all known database schema. Those schemas are dynamically loaded at runtime via plugin read in the ```SYD_PLUGIN``` environment variable.
 
 ## Functions common to all databases (CRUD)
 
@@ -39,7 +39,7 @@ Basics operations are 'CRUD': *Create, Read, Update and Delete*.
     std::string s = db->GetDatabaseSchema();
     // Get the filename i.e. test.db
     std::string s = db->GetFilename();
-    // Get the image folder of the db, relative to the test.db folder
+    // Get the image folder of the db, relative to the test.db folder or absolute
     std::string s = db->GetDatabaseRelativeFolder();
     std::string s = db->GetDatabaseAbsoluteFolder();
 ```
@@ -50,20 +50,21 @@ Insert an element (with table Patient as example but could be other tables):
 
 ```c++
     // For a generic database (unknown type)
-    auto r = db->New("Patient"); // r is shared_ptr<syd::Record>
+    auto r = db->New("Patient"); 
+    // r is shared_ptr<syd::Record>
     db->Set(r, args);
     db->Insert(r);
 
     // For a standard database (or derived from)
-    auto r = syd::Patient::New(); // r is shared_ptr<syd::Patient> (or syd::Patient::pointer)
-    db->Set(p, args);
+    auto r = syd::Patient::New(); 
+    // r is shared_ptr<syd::Patient> or syd::Patient::pointer
+    p->name = "hello";
     db->Insert(p);
 ```
 
 ### Query:
 
 ```c++
-
     // Get all patients
     syd::Patient::vector v;
     db->Query(v);
