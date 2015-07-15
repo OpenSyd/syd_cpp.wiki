@@ -20,14 +20,14 @@ sydInsert -v1 test.db Patient smith 2 99
 Before starting to include DICOM images, it is generally useful to define the injections associated with the PET, SPECT acquisitions. An injection is defined as a radionuclide, the date of the injection and a quantity (in MBq). The option `-v1`defined the verbosity. Level 1 (`-v1`) usually only display the result of a command ; level zero (by default or `-v0`) remove output. Higher level (usually) print more information.
 
 ```sh
-sydInsert -v1 synfrizz.db Injection john Indium111 "2013-02-12 10:16" 206.43
-sydInsert -v1 synfrizz.db Injection smith FDG      "2016-06-14 14:31" 80.12
+sydInsert -v1 test.db Injection john Indium111 "2013-02-12 10:16" 206.43
+sydInsert -v1 test.db Injection smith FDG      "2016-06-14 14:31" 80.12
 ```
 
 Note that some radionuclide are available, but other may be created. Information associated with the injection may be modified later. We are now ready to insert DICOM images in the database, associated with the already defined patient and injection. This is performed with:
 
 ```sh
-sydInsertDicom -v1 john Indium111 folder_dicom/
+sydInsertDicom -v1 test.db john Indium111 folder_dicom/
 ```
 
 In that example, the patient is defined by his name (it can alternatively be his study_id, both are unique field). The radionuclide name is used to retrieve the injection associated with this patient. If several injections with the same radionuclide have been associated to the same patient, an error occur: the injection must in that case be specified by its id. Every records in the database have an associated, unique id. Type `sydDump test.db Injection` to list the injections and their id.
