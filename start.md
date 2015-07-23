@@ -59,6 +59,14 @@ You can delete a record by specifying its id and its table: `sydDelete test.db D
 
 Now, using the `sydCreateDatabase`, `sydInsert`, `sydInsertDicom`, `sydDump`, `sydFind`, `sydDelete`, we know how to create an database. Nothing really fun here except that, everything is now accessible via a database and a simple file system.
 
+Delete:
+- Patient:  delete also all elements that have a patient as FK (Injection->DicomSerie->DicomFile->File)
+- Radionuclide: delete Injection->DicomSerie->DicomFile->File
+- DicomSerie: delete DicomFile->File
+- DicomFile: delete File
+- File:
+
+
 
 # Select and convert DICOM to ITK ready
 

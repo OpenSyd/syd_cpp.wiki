@@ -1,20 +1,23 @@
 <!-- --- title: Installation -->
 
-You need c++ compiler, git, cmake. Works under linux and mac osx. 
+You need c++ compiler, git, cmake. Works under linux and mac osx.
 
-### Install ITK <img src="images/itk_logo.png" width="85"> 
+### Install ITK <img src="images/itk_logo.png" width="85">
+* For image processing
 * See www.itk.org
 * Work with version >= 4.5.2
 * (Make sure you use `BUILD_SHARED_LIBS=ON`)
 * You may want to set the env variable: `export ITK_DIR=/my_path/build-itk`
 
 ### Install DCMTK <img src="images/dcmtk_logo.gif" width="48">
+* For Dicom processing
 * See http://dicom.offis.de/dcmtk.php.en
 * Work with version >= 3.6.0
 * DCMTK 3.6.0, latest public version may not compile with latest version of gcc installed in your system. Please consider using newer shapshot of DCMTK.
-* You need to activate BUILD_SHARED_LIBS=ON , consider using CMake instead of the recommended './configure' file 
+* You need to activate BUILD_SHARED_LIBS=ON , consider using CMake instead of the recommended './configure' file
 
 ### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
+* For database management with object oriented.
 * See http://www.codesynthesis.com/products/odb
 * Work with version >= 2.4.0
 * Need 3 parts to be installed: 1) odb compiler 2) libodb and 3) libodb-sqlite
@@ -26,14 +29,23 @@ You need c++ compiler, git, cmake. Works under linux and mac osx.
  * `brew install libodb-sqlite`
  * `brew link --overwrite  libodb-sqlite`
 
-### Download and compile from the source
+### Install Boost (devel)
+* Extended C++ library
+* Version ?
+
+### Install Ceres-solver
+* For fit and optimisation
+* Version ?
+
+### Download and compile the source
 * `git clone https://github.com/OpenSyd/syd.git`
 * `mkdir build ; cd build`
-* `ccmake ../syd`  (Provide ITK_DIR, then type 'c' and 'g' to configure and generate makefiles)
+* `ccmake ../syd`
+Provide ITK_DIR, and other path to dependence libraries, then type 'c' and 'g' to configure and generate makefiles)
 * `make -j 4`
 * Optional: `make test`
 
-Once compiled, the libraries are in `build/lib` and the executable in `build/bin`. You **need** to set the environment variable `SYD_PLUGIN` to point to the libraries, for example: 
+Once compiled, the libraries are in `build/lib` and the executable in `build/bin`. You **need** to set the environment variable `SYD_PLUGIN` to point to the libraries, for example:
 
 ``` sh
 export SYD_PLUGIN=/my_path/build/lib:${SYD_PLUGIN}

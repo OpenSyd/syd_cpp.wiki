@@ -54,7 +54,7 @@ With:
 ---
 ### Find ids of records in a table: `sydFind`
 
-Perform a kind of 'grep' on the records of a table and display the ids of the record that match. 
+Perform a kind of 'grep' on the records of a table and display the ids of the record that match.
 
     sydFind mydatabase.db DicomSerie SPECT TOMO
 
@@ -62,13 +62,14 @@ With:
 - `mydatabase.db`: filename of the database
 - `DicomSerie`: name of the table
 - `some words`: list of words to be matched
-- `[-e anotherword]`: word to be excluded
+- `[-e anotherword]`: word to be excluded (multiple)
 - `-d`: dump record instead of writing only ids.
+- `-f`: format option for dump, see `sydDump`
 
 ---
 ### Display records of a table: `sydDump`
 
-Very basic display of the records of a table:
+Basic display of the records of a table:
 
     sydDump mydatabase.db DicomSerie 1 53 32 30
 
@@ -78,7 +79,9 @@ With:
 - `ids`: list of ids to be displayed
 - `[-f format]`: output format (give `-f help` for help)
 
-Useful when combined with `sydFind`. 
+Useful when combined with `sydFind` (with `-d` options or pipe):
+
+    sydFind mydatabase.db DiocmSerie Planar | sydDump mydatabase.db DicomSerie
 
 Note that without the second argument, `sydDump` list all the available tables and the number of records by tables.
 

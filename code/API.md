@@ -50,17 +50,21 @@ Insert an element (with table Patient as example but could be other tables):
 
 ```c++
     // For a generic database (unknown type)
-    auto r = db->New("Patient"); 
+    auto r = db->New("Patient");
     // r is shared_ptr<syd::Record>
     db->Set(r, args);
     db->Insert(r);
 
     // For a standard database (or derived from)
-    auto r = syd::Patient::New(); 
-    // r is shared_ptr<syd::Patient> or syd::Patient::pointer
+    syd::Patient::pointer r;
+    db->New(r);
+    // r is a syd::Patient::pointer (or inherit from that)
     p->name = "hello";
     db->Insert(p);
 ```
+
+Using the New operator from the database (```db->New(r)```)is mandatory. Because of polymorphism, a database that inherit from StandardDatabase may manage Patient with class extended from syd::Patient.
+
 
 ### Query:
 
@@ -91,29 +95,27 @@ Update records in the database.
 
 ```c++
     db->Update(patient);
-    db->Update(v);
+    db->Update(vector_of_patients);
 ```
 
 ### Delete:
 ```c++
-    // Delete by knowing the type of the table
-    db->Delete<Patient>(patient);
-    db->Delete<Patient>(vector_of_patients);
-
-    // Delete with the name of the table and id
-    db->Delete("Patient", id);
-    db->Delete("Patient", vector_of_ids);
+    syd::Patient::pointer patient = ...;
+    syd::Patient::vector patients = ...;
+    syd::Record::vector records = ...;
+    db->Delete(patient);
+    db->Delete(patients);
+    db->Delete(records);
 ```
 
 Deleting a record can be complicated due to [[foreign keys|http://www.en.wikipedia.org/wiki/Foreign_key]] (FK) in some tables. Two mecanisms are provided:
 
-* On [[cascade delete|http://www.codesynthesis.com/~boris/blog/2012/04/12/explicit-sql-delete-vs-on-delete-cascade/]]. When a table has a FK, it is possible to choose to delete the record if the record corresponding to the FK is deleted. This is done with the following pragma : ```#pragma db on_delete(cascade)```. See table Injection in standard database for example.
-* In other circumstance, additional tasks must be performed when a record is deleted (for example removing the file on disk when an image is deleted). This is done with the following virtual function:
+* On [[cascade delete|http://www.codesynthesis.com/~boris/blog/2012/04/12/explicit-sql-delete-vs-on-delete-cascade/]]. When a table has a FK, it is possible to choose to delete the record if the record corresponding to the FK is deleted. This is done with the following pragma : ```#pragma db on_delete(cascade)```. See table DicomFile in standard database for example: we decide to automatically delete a DicomFile if the associated File is deleted.
+* In other circumstance, additional tasks must be performed when a record is deleted (for example removing the file on disk when an image is deleted). This is done with the callback mecanism:
 ```c++
-    virtual void OnDelete(const std::string & table_name, TableElementBase * e);
+    void Callback(odb::callback_event, odb::database&) const;
+    void Callback(odb::callback_event, odb::database&);
 ```
-This callback is called every time a record (e) from the table table_name is deleted. See StandardDatabase for example.
-
 
 ### Exceptions
 
@@ -131,6 +133,35 @@ For debug, you can access to the last SQL query with:
 ```c++
     std::string s = db->GetLastSQLQuery();
 ```
+
+
+## When creating a new table and the corresponding class
+
+- First step
+ - inherit from syd::Record (or a class that inherit from)
+ - Use this pragma (with abc the namespace and 'MyTable' the name of the table:
+```c++
+   #pragma db object polymorphic pointer(std::shared_ptr) table("abc::MyTable") callback(Callback)
+   ```
+
+- Second step
+ - constructor ? not needed ?
+ - add `friend class odb::access;` if the constructor is protected
+ - define typedef pointer and vector
+ - implement `GetTableName` and `GetStaticTableName`
+ - implement `New`
+ - All previous can be automatically done with `TABLE_DEFINE(MyTable)`
+
+- Third step
+ - implement `ToString`  FIXME --> provide default ?
+ - implement `IsEqual`   FIXME --> provide default ?
+ - implement `CopyFrom`  FIXME --> provide default ?
+ - implement `Callback` or use macro `TABLE_DEFAULT_CALLBACK`
+
+- Fourth Step (optional, if not overloaded, default exist)
+- implement `Set`
+- implement `InitPrintTable` and `DumpInTable`
+- implement `Sort`
 
 
 -------------------------------------------------------------------------------
@@ -257,24 +288,24 @@ It is recommended to add tag to images:
 
 
 
-# TimepointBuilder
+<!-- # TimepointBuilder -->
 
-Create an object TimepointBuilder and set the basics informations:
-```c++
-    TimepointBuilder b(db);
-    b.SetTag(tag);
-    b.SetIntraTimepointMaxHourDiff(1); // 1 hour max difference between
-```
+<!-- Create an object TimepointBuilder and set the basics informations: -->
+<!-- ```c++ -->
+<!--     TimepointBuilder b(db); -->
+<!--     b.SetTag(tag); -->
+<!--     b.SetIntraTimepointMaxHourDiff(1); // 1 hour max difference between -->
+<!-- ``` -->
 
-Consider some DicomSerie and create the corresponding Timepoints. Guess that two dicoms with more than 1 hour acquisition time difference are not in the same Timepoint.
-```c++
-    for(auto d:dicom_series) b.InsertDicomSerie(d);
-```
+<!-- Consider some DicomSerie and create the corresponding Timepoints. Guess that two dicoms with more than 1 hour acquisition time difference are not in the same Timepoint. -->
+<!-- ```c++ -->
+<!--     for(auto d:dicom_series) b.InsertDicomSerie(d); -->
+<!-- ``` -->
 
-Other functions:
-```c++
-    GuessState s = b.GuessTimepointForThisDicomSerie(dicom_serie, vector_of_timepoints);
-    GuessState s = b.GuessIfDicomCanBeInThisTimepoint(dicom_serie, timepoint);
-    timepoint = b.CreateTimepoint(dicom_serie);
-    b.AddDicom(timepoint, dicom_serie);
-```
+<!-- Other functions: -->
+<!-- ```c++ -->
+<!--     GuessState s = b.GuessTimepointForThisDicomSerie(dicom_serie, vector_of_timepoints); -->
+<!--     GuessState s = b.GuessIfDicomCanBeInThisTimepoint(dicom_serie, timepoint); -->
+<!--     timepoint = b.CreateTimepoint(dicom_serie); -->
+<!--     b.AddDicom(timepoint, dicom_serie); -->
+<!-- ``` -->

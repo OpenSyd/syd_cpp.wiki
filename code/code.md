@@ -40,6 +40,32 @@ Inherit from TableBase. Automated class for a new Record type. Created by `AddTa
 <!-- db->Update(r); -->
 <!-- db->Delete(r); -->
 
+## Record type
+
+Inherit from `syd::Record`, automatically get an id. Need to define:
+
+```
+    friend class odb::access;
+    typedef std::shared_ptr<TABLE_NAME> pointer;
+    typedef std::vector<pointer> vector;
+
+    virtual std::string GetTableName() const { return #TABLE_NAME; }
+    static std::string GetStaticTableName() { return #TABLE_NAME; }
+
+    static pointer New() { return pointer(new TABLE_NAME); }
+
+    virtual std::string ToString() const;
+
+    virtual bool IsEqual(const pointer p) const;
+    virtual void CopyFrom(const pointer p);
+    virtual void Sort(vector & v, const std::string & order);
+
+    virtual void Set(const syd::Database * db, const std::vector<std::string> & args);
+    virtual void InitPrintTable(const syd::Database * db, syd::PrintTable & ta, const std::string & format) const;
+    virtual void DumpInTable(const syd::Database * db, syd::PrintTable & ta, const std::string & format) const;
+```
+
+
 
 
 # misc
