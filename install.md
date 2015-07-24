@@ -1,6 +1,8 @@
 <!-- --- title: Installation -->
 
-You need c++ compiler, git, cmake. Works under linux and mac osx. For Windows ...(it's a joke?).
+You need c++ compiler, git, cmake. Works under linux and mac osx. For Windows ... (it's a joke?).
+
+Main dependencies are: ODB, ITK, DCMTK, Ceres-solver, Boost.
 
 ### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
 * For object-oriented database management : "_ODB is an object-relational mapping (ORM) system for C++. It provides tools, APIs, and library support that allow you to persist C++ objects to a relational database (RDBMS) without having to deal with tables, columns, or SQL and without manually writing any of the mapping code._"
