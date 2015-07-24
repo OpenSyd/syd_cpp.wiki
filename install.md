@@ -1,6 +1,19 @@
 <!-- --- title: Installation -->
 
-You need c++ compiler, git, cmake. Works under linux and mac osx.
+You need c++ compiler, git, cmake. Works under linux and mac osx. For Windows ...(it's a joke?).
+
+### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
+* For object-oriented database management : "_ODB is an object-relational mapping (ORM) system for C++. It provides tools, APIs, and library support that allow you to persist C++ objects to a relational database (RDBMS) without having to deal with tables, columns, or SQL and without manually writing any of the mapping code._"
+* See http://www.codesynthesis.com/products/odb
+* Work with version >= 2.4.0
+* Need 3 parts to be installed: 1) odb compiler 2) libodb and 3) libodb-sqlite
+* for Mac osx, use homebrew https://github.com/Max13/homebrew-odb
+ * `brew tap max13/odb`
+ * `brew install odb`
+ * `brew install libodb`
+ * `brew link --overwrite  libodb`
+ * `brew install libodb-sqlite`
+ * `brew link --overwrite  libodb-sqlite`
 
 ### Install ITK <img src="images/itk_logo.png" width="85">
 * For image processing
@@ -15,19 +28,6 @@ You need c++ compiler, git, cmake. Works under linux and mac osx.
 * Work with version >= 3.6.0
 * DCMTK 3.6.0, latest public version may not compile with latest version of gcc installed in your system. Please consider using newer shapshot of DCMTK.
 * You need to activate BUILD_SHARED_LIBS=ON , consider using CMake instead of the recommended './configure' file
-
-### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
-* For object-oriented database management : "_ODB is an object-relational mapping (ORM) system for C++. It provides tools, APIs, and library support that allow you to persist C++ objects to a relational database (RDBMS) without having to deal with tables, columns, or SQL and without manually writing any of the mapping code._"
-* See http://www.codesynthesis.com/products/odb
-* Work with version >= 2.4.0
-* Need 3 parts to be installed: 1) odb compiler 2) libodb and 3) libodb-sqlite
-* for Mac osx, use homebrew https://github.com/Max13/homebrew-odb
- * `brew tap max13/odb`
- * `brew install odb`
- * `brew install libodb`
- * `brew link --overwrite  libodb`
- * `brew install libodb-sqlite`
- * `brew link --overwrite  libodb-sqlite`
 
 ### Install Boost (devel)
 * Extended C++ library
