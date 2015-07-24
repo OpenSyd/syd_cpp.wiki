@@ -17,7 +17,7 @@ You need c++ compiler, git, cmake. Works under linux and mac osx.
 * You need to activate BUILD_SHARED_LIBS=ON , consider using CMake instead of the recommended './configure' file
 
 ### Install ODB <img src="http://www.codesynthesis.com/media/logo-large-w.png" width="48">
-* For database management with object oriented.
+* For object-oriented database management : "_ODB is an object-relational mapping (ORM) system for C++. It provides tools, APIs, and library support that allow you to persist C++ objects to a relational database (RDBMS) without having to deal with tables, columns, or SQL and without manually writing any of the mapping code._"
 * See http://www.codesynthesis.com/products/odb
 * Work with version >= 2.4.0
 * Need 3 parts to be installed: 1) odb compiler 2) libodb and 3) libodb-sqlite
