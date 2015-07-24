@@ -22,6 +22,7 @@ Main dependencies are: ODB, ITK, DCMTK, Ceres-solver, Boost.
 * See www.itk.org
 * Work with version >= 4.5.2
 * (Make sure you use `BUILD_SHARED_LIBS=ON`)
+* because c++11 is needed for syd, you need to compile ITK also with c++11. Use:`ccmake -DCMAKE_CXX_FLAGS=-std=c++11 ../InsightToolkit-4.8.0`. Note that this option *must* be set before any `ccmake`. 
 * You may want to set the env variable: `export ITK_DIR=/my_path/build-itk`
 
 ### Install DCMTK <img src="images/dcmtk_logo.gif" width="48">
