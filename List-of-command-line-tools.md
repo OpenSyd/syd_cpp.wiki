@@ -23,10 +23,11 @@ List for standard database:
 * `sydCropImage <list_of_image_ids>`
 * `sydImageTag <add|rm> <tags> <list of image_ids>`
 * `sydRadionuclideUpdate <name>`
-<!---
+[](Comment 
 * `sydInsertCalibration`
 * `sydInsertDecayCorrectedImage
--->
+)
+
 ---
 ## Tools for any type of database
 
