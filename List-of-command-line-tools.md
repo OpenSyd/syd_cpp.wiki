@@ -1,11 +1,26 @@
 ## Common options to all tools
 
+Use the option `"--db <mydb.db>"` to indicate the database. If not set, the environment variable `" SYD_CURRENT_DB"` is used. 
+
 Control the verbose with "-v":
 * -v0 : no verbose
 * -v1 : small verbose
 * -v2 : more verbose
 * -v3 : even more verbose
 * -v4 : still not get it ?
+
+List for all database:
+* `sydCreateDatabase <schema> <filename.db> <folder>`
+* `sydInsert <table> [<arg>]`
+* `sydDelete <table> <list_of_ids>`
+* `sydFind <table> [<filter_pattern>] [-d for dump>] [-f print option]`
+* `sydDump [<table>] [<list of ids>] [-f print option]`
+
+List for standard database:
+* `sydInsertDicom mydatabase.db zh Indium111 myfolder/`
+* `sydFindDicom mydatabase.db zh SPECT Total`
+
+
 
 ---
 ## Tools for any type of database
