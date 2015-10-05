@@ -9,14 +9,14 @@ Control the verbose with `-v`:
 * `-v3`: even more verbose
 * `-v4`: still not get it ?
 
-List for all database:
+Tools list for all types of databases:
 * `sydCreateDatabase <schema> <filename.db> <folder>`
 * `sydInsert <table> [<arg>]`
 * `sydDelete <table> <list_of_ids>`
 * `sydFind <table> [<filter_pattern>] [-d for dump>] [-f print option]`
 * `sydDump [<table>] [<list of ids>] [-f print option]`
 
-List for standard database:
+Tools list for standard databases:
 * `sydInsertDicom <patient> <injection> <folders>`
 * `sydInsertImageFromDicom <tag> <list of dicom_ids>`
 * `sydStitchDicom <tag> <dicom_ids>`
