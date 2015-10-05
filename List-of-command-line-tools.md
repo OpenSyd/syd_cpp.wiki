@@ -1,13 +1,13 @@
 ## Common options to all tools
 
-Use the option `"--db <mydb.db>"` to indicate the database. If not set, the environment variable `" SYD_CURRENT_DB"` is used. 
+Use the option `--db <mydb.db>` to indicate the database. If not set, the environment variable ` SYD_CURRENT_DB` is used. 
 
-Control the verbose with "-v":
-* -v0 : no verbose
-* -v1 : small verbose
-* -v2 : more verbose
-* -v3 : even more verbose
-* -v4 : still not get it ?
+Control the verbose with `-v`:
+* `-v0`: no verbose
+* `-v1`: small verbose
+* `-v2`: more verbose
+* `-v3`: even more verbose
+* `-v4`: still not get it ?
 
 List for all database:
 * `sydCreateDatabase <schema> <filename.db> <folder>`
@@ -17,11 +17,16 @@ List for all database:
 * `sydDump [<table>] [<list of ids>] [-f print option]`
 
 List for standard database:
-* `sydInsertDicom mydatabase.db zh Indium111 myfolder/`
-* `sydFindDicom mydatabase.db zh SPECT Total`
-
-
-
+* `sydInsertDicom <patient> <injection> <folders>`
+* `sydInsertImageFromDicom <tag> <list of dicom_ids>`
+* `sydStitchDicom <tag> <dicom_ids>`
+* `sydCropImage <list_of_image_ids>`
+* `sydImageTag <add|rm> <tags> <list of image_ids>`
+* `sydRadionuclideUpdate <name>`
+<!---
+* `sydInsertCalibration`
+* `sydInsertDecayCorrectedImage
+-->
 ---
 ## Tools for any type of database
 
