@@ -54,7 +54,8 @@ With:
 - `1`: study_id of the patient in the study (not the id in the db !!)
 - `100`: weight of the patient in kg
 - `012XYZ123`: dicom id of the patient
-- the last 2 fields are optional. Still the sequence must be respected. Consider using `nan` if you want to leave an empty field i.e. if you do not want to specify the patient weight, the command line will be
+- the last 2 fields are optional but the sequence must be respected.
+Consider using `nan` if you want to leave an empty field i.e. if you do not want to specify the patient weight, the command line will be
     sydInsert Patient zh 1 nan 012XYZ123
 
 Other example:
