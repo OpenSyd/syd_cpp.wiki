@@ -46,30 +46,29 @@ Tools list for standard databases:
 
 When the table is simple (a Patient for example), it is be possible to insert a new record with:
 
-    sydInsert mydatabase.db Patient zh 1 100 012XYZ123
+    sydInsert Patient zh 1 100 012XYZ123
 
 With:
-- `mydatabase.db`: filename of the database
 - `Patient`: name of the table
 - `zh`: name of the patient
 - `1`: study_id of the patient in the study (not the id in the db !!)
 - `100`: weight of the patient in kg
 - `012XYZ123`: dicom id of the patient
-- the last 2 fields are optional.
+- the last 2 fields are optional. Still the sequence must be respected. Consider using `nan` if you want to leave an empty field i.e. if you do not want to specify the patient weight, the command line will be
+    sydInsert Patient zh 1 nan 012XYZ123
 
 Other example:
 
-    sydInsert mydatabase.db Radionuclide Indium111 67.313
+    sydInsert  Radionuclide Indium111 67.313
 
 The `sydInsert` tool do not work for all type of table, that can required more complex processing.
 
 ---
 ### Delete a record: `sydDelete`
 
-    sydDelete mydatabase.db Patient 13 4 12
+    sydDelete Patient 13 4 12
 
 With:
-- `mydatabase.db`: filename of the database
 - `Patient`: name of the table
 - `13 4 12`: list of id of the patients to be deleted
 
@@ -78,10 +77,9 @@ With:
 
 Perform a kind of 'grep' on the records of a table and display the ids of the record that match.
 
-    sydFind mydatabase.db DicomSerie SPECT TOMO
+    sydFind DicomSerie SPECT TOMO
 
 With:
-- `mydatabase.db`: filename of the database
 - `DicomSerie`: name of the table
 - `some words`: list of words to be matched
 - `[-e anotherword]`: word to be excluded (multiple)
@@ -93,21 +91,20 @@ With:
 
 Basic display of the records of a table:
 
-    sydDump mydatabase.db DicomSerie 1 53 32 30
+    sydDump DicomSerie 1 53 32 30
 
 With:
-- `mydatabase.db`: filename of the database
 - `DicomSerie`: name of the table
 - `ids`: list of ids to be displayed
 - `[-f format]`: output format (give `-f help` for help)
 
 Useful when combined with `sydFind` (with `-d` options or pipe):
 
-    sydFind mydatabase.db DiocmSerie Planar | sydDump mydatabase.db DicomSerie
+    sydFind  DicomSerie Planar | sydDump DicomSerie
 
-Note that without the second argument, `sydDump` list all the available tables and the number of records by tables.
+Note that without the argument, `sydDump` list all the available tables and the number of records by tables.
 
-     sydDump mydatabase.db
+     sydDump
      Database schema: StandardDatabase
      Database folder: mydatabase-data
      Table 	      DicomFile      60698 elements
@@ -130,9 +127,8 @@ Note that without the second argument, `sydDump` list all the available tables a
 
 Look for dicom in a given folder and insert them in the database.
 
-    sydInsertDicom mydatabase.db zh Indium111 myfolder/
+    sydInsertDicom zh Indium111 myfolder/
 
-- `mydatabase.db`: filename of the database
 - `zh`: name of the patient, the dicom will be associated with this patient
 - `Indium111`: name of an injection (must exist in the database before)
 - `myfolder/`: folder to look for dicoms
@@ -144,9 +140,8 @@ The `dicom_patient_uid` of the dicoms will be compared to the one of the patient
 
 This tool look for a given pattern in the description fields of the dicom images.
 
-    sydFindDicom mydatabase.db zh SPECT Total
+    sydFindDicom zh SPECT Total
 
-- `mydatabase.db`: filename of the database
 - `zh`: name of the patient. Can be "all".
 - `SPECT Total`: find every dicom with this two words in the description
 - `-v0`: display the id of the found dicoms
@@ -154,27 +149,27 @@ This tool look for a given pattern in the description fields of the dicom images
 - `-v2`: display also the (first) filename of the found dicoms
 - `-m 1.2`: skip a line when the acquisition date between two dicoms is greater than 1.2 hours
 
-    sydDelete mydatabase.db DicomSerie `sydFindDicom mydatabase.db zh XCT -v1`
+    sydDelete DicomSerie `sydFindDicom mydatabase.db zh XCT -v1`
 
-    sydInsert mydatabase.db Tag "init_dicom" "Initial conversion from dicom"
+    sydInsert Tag "init_dicom" "Initial conversion from dicom"
 
     // Find the 3D spect images:
-    sydFindDicom mydatabase.db jm IRACSCRR "(FOV" -m 0.3
+    sydFindDicom jm IRACSCRR "(FOV" -m 0.3
     // Find the 2D planar image
-    sydFindDicom mydatabase.db jm ENTIER -m 300 -v 2
+    sydFindDicom jm ENTIER -m 300 -v 2
     // Find the CT
-    sydFindDicom mydatabase.db jm CT
+    sydFindDicom jm CT
 
-    sydFindDicom mydatabase.db jm IRACSCRR "(FOV" -m 0.3 -v1
+    sydFindDicom jm IRACSCRR "(FOV" -m 0.3 -v1
 
-    sydStitchDicom -v1 mydatabase.db "init_dicom spect" `sydFindDicom mydatabase.db jm IRACSCRR "(FOV" -m 0.3`
+    sydStitchDicom -v1 "init_dicom spect" `sydFindDicom mydatabase.db jm IRACSCRR "(FOV" -m 0.3`
 
-    sydInsertImageFromDicom -v1 mydatabase.db init_dicom  `sydFindDicom mydatabase.db jm CT`
+    sydInsertImageFromDicom -v1 init_dicom  `sydFindDicom mydatabase.db jm CT`
 
 
     clitkExtractPatient -i mydatabase-data/jm/CT_178.mhd -o p.mhd -v --verboseStep
-    sydInsertRoiMaskImage mydatabase.db body 310 p.mhd
-    sydCropImage mydatabase.db 178 -l 183
+    sydInsertRoiMaskImage body 310 p.mhd
+    sydCropImage 178 -l 183
 
 
 ---
