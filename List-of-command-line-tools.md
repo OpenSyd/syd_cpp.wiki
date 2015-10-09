@@ -22,14 +22,15 @@ Tools list for standard databases:
 * `sydStitchDicom <tag> <dicom_ids>`
 * `sydCropImage <list_of_image_ids>`
 * `sydImageTag <add|rm> <tags> <list of image_ids>`
-* `sydRadionuclideUpdate <name>`
+* `sydUpdateRadionuclide <name>`
+* `sydInsertCalibration <tag> <image_id> <fov_ratio %>`
+* `sydInsertDecayCorrectedImage  <tag> <list of image_ids>`
+* `sydSubstituteRadionuclide <tag> <rad> <list of image_ids>
 
-<!---
-  `sydInsertCalibration`
- `sydInsertDecayCorrectedImage
 -->
-
+(future tools here)
 ---
+
 ## Tools for any type of database
 
 ----
