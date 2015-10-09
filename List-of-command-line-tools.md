@@ -25,11 +25,16 @@ Tools list for standard databases:
 * `sydUpdateRadionuclide <name>`
 * `sydInsertCalibration <tag> <image_id> <fov_ratio %>`
 * `sydInsertDecayCorrectedImage  <tag> <list of image_ids>`
-* `sydSubstituteRadionuclide <tag> <rad> <list of image_ids>
+* `sydSubstituteRadionuclide <tag> <rad> <list of image_ids>`
 
--->
-(future tools here)
----
+<!---
+ (future tools here)
+--->
+
+Tools that require third party tools (experimental):
+* `syd_clitkExtractPatient <list_of_image_ids>`
+* `syd_elastix <config> <fixed_image_id> <moving_images_id*>`
+* `syd_transformix <transform_id> <image_id>`
 
 ## Tools for any type of database
 
