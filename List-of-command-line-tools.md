@@ -34,7 +34,7 @@ Tools list for standard databases:
 Tools that require third party tools (experimental):
 * `syd_clitkExtractPatient <list_of_image_ids>`
 * `syd_elastix <config> <fixed_image_id> <moving_images_id*>`
-* `syd_transformix <transform_id> <image_id>`
+* `syd_transformix <image_id>`
 
 ## Tools for any type of database
 
