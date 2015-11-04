@@ -1,6 +1,6 @@
 ## Common options to all tools
 
-Use the option `--db <mydb.db>` to indicate the database. If not set, the environment variable ` SYD_CURRENT_DB` is used. 
+Use the option `--db <mydb.db>` to indicate the database. If not set, the environment variable ` SYD_CURRENT_DB` is used.
 
 Control the verbose with `-v`:
 * `-v0`: no verbose
@@ -9,34 +9,43 @@ Control the verbose with `-v`:
 * `-v3`: even more verbose
 * `-v4`: still not get it ?
 
-Tools list for all types of databases:
-* `sydCreateDatabase <schema> <filename.db> <folder>`
+## Tools common to all types of databases:
+* `sydCreateDatabase  <schema> <filename.db> <folder>`
 * `sydInsert <table> [<arg>]`
 * `sydDelete <table> <list_of_ids>`
 * `sydFind <table> [<filter_pattern>] [-d for dump>] [-f print option]`
 * `sydDump [<table>] [<list of ids>] [-f print option]`
 
-Tools list for standard databases:
-* `sydInsertDicom <patient> <injection> <folders>`
-* `sydInsertImageFromDicom <tag> <list of dicom_ids>`
-* `sydStitchDicom <tag> <dicom_ids>`
-* `sydCropImage <list_of_image_ids>`
-* `sydImageTag <add|rm> <tags> <list of image_ids>`
-* `sydUpdateRadionuclide <name>`
-* `sydInsertCalibration <tag> <image_id> <fov_ratio %>`
-* `sydInsertDecayCorrectedImage  <tag> <list of image_ids>`
-* `sydSubstituteRadionuclide <tag> <rad> <list of image_ids>`
+## Tools for StandardDatabases:
+* `sydInsertDicom          <patient> <injection> <folders>`
+* `sydUpdateRadionuclide   <name>`
+* `sydInsertCalibration    <image_id> <fov_ratio %>`
+
+## Tools for Images (StandardDatabase)
+
+All those tools have some `--tag` options to set/remove tags when creating or updating an Image.
+
+* `sydInsertImageFromDicom            <list_of_dicom_ids>`
+* `sydStitchDicom                     <list_of_dicom_ids>`
+* `sydCropImage                       <list_of_image_ids>`
+* `sydUpdateImageTag                  <add|rm> <tags> <list of image_ids>`
+* `sydInsertDecayCorrectedImage       <list of image_ids>`
+* `sydSubstituteRadionuclide          <list of image_ids>`
+* `sydInsertIntegratedActivityImage   <list_image_ids>`
+* `sydInsertRoiMaskImage              <roi> <dicom_id> <mask.mhd>`
+* `sydInsertRoiStatistic              <roi> <image_id>`
+
 
 <!---
  (future tools here)
+
 --->
 
-Tools that require third party tools (experimental):
+## Tools that require third party tools (experimental):
 * `syd_clitkExtractPatient <list_of_image_ids>`
 * `syd_elastix <config> <fixed_image_id> <moving_images_id*>`
 * `syd_transformix <image_id>`
 
-## Tools for any type of database
 
 ----
 ### Create an empty database: `sydCreateDatabase`
@@ -84,7 +93,11 @@ With:
 
 Perform a kind of 'grep' on the records of a table and display the ids of the record that match.
 
-    sydFind DicomSerie SPECT TOMO
+    sydFind DicomSerie SPECT TOMO       # <-- display only ids
+    sydFind DicomSerie SPECT TOMO -d    # <-- dump records
+
+Another example:
+    sydFind Image spect -e ct -d        # <-- display image with tag 'spect' and no tag 'ct' (-e = exclude)
 
 With:
 - `DicomSerie`: name of the table
@@ -134,49 +147,23 @@ Note that without the argument, `sydDump` list all the available tables and the 
 
 Look for dicom in a given folder and insert them in the database.
 
-    sydInsertDicom zh Indium111 myfolder/
+    sydInsertDicom zh In-111 myfolder/
 
 - `zh`: name of the patient, the dicom will be associated with this patient
-- `Indium111`: name of an injection (must exist in the database before)
+- `In-111`: name of an injection (must exist in the database before)
 - `myfolder/`: folder to look for dicoms
 
 The `dicom_patient_uid` of the dicoms will be compared to the one of the patient in the database. Use option `-f` to force ignoring this test and update the database with the uid read in the dicom.
 
----
-### Search into the Dicom description: `sydFindDicom`
+### sydInsertIntegratedActivityImage
 
-This tool look for a given pattern in the description fields of the dicom images.
+Compute integrated activity image.
 
-    sydFindDicom zh SPECT Total
+Input:
+- a list of images. Must be in `MBq_by_IA` unit (MB by MBq of injected activity)
+- a list of fit models.
 
-- `zh`: name of the patient. Can be "all".
-- `SPECT Total`: find every dicom with this two words in the description
-- `-v0`: display the id of the found dicoms
-- `-v1`: display information on the found dicoms
-- `-v2`: display also the (first) filename of the found dicoms
-- `-m 1.2`: skip a line when the acquisition date between two dicoms is greater than 1.2 hours
-
-    sydDelete DicomSerie `sydFindDicom mydatabase.db zh XCT -v1`
-
-    sydInsert Tag "init_dicom" "Initial conversion from dicom"
-
-    // Find the 3D spect images:
-    sydFindDicom jm IRACSCRR "(FOV" -m 0.3
-    // Find the 2D planar image
-    sydFindDicom jm ENTIER -m 300 -v 2
-    // Find the CT
-    sydFindDicom jm CT
-
-    sydFindDicom jm IRACSCRR "(FOV" -m 0.3 -v1
-
-    sydStitchDicom -v1 "init_dicom spect" `sydFindDicom mydatabase.db jm IRACSCRR "(FOV" -m 0.3`
-
-    sydInsertImageFromDicom -v1 init_dicom  `sydFindDicom mydatabase.db jm CT`
-
-
-    clitkExtractPatient -i mydatabase-data/jm/CT_178.mhd -o p.mhd -v --verboseStep
-    sydInsertRoiMaskImage body 310 p.mhd
-    sydCropImage 178 -l 183
+Several passes:
 
 
 ---
